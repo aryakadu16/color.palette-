@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHROMA. — Your Creative Colour Studio</title>
+  <style>
+    /* ==========================================================================
+       CSS Variables & Design Tokens
+       ========================================================================== */
+    :root {
+      --bg-page: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece6;
+      --bg-pill: #eae6de;
+      --text-primary: #1a1917;
+      --text-secondary: #5c5953;
+      --text-muted: #8a867e;
+      --accent: #1a1917;
+      --accent-hover: #33312d;
+      --border-light: rgba(26, 25, 23, 0.08);
+      --border-strong: rgba(26, 25, 23, 0.16);
+      --shadow-sm: 0 2px 8px rgba(26, 25, 23, 0.04);
+      --shadow-md: 0 10px 30px rgba(26, 25, 23, 0.07);
+      --shadow-lg: 0 20px 45px rgba(26, 25, 23, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-color: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       Reset & Base Styles
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 2.5rem);
+    }
+
+    /* ==========================================================================
+       Header / Navigation
+       ========================================================================== */
+    .site-header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-light);
+      background-color: rgba(247, 245, 240, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      display: inline-block;
+      transition: background-color var(--transition-color);
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .header-status {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       Hero Section
+       ========================================================================== */
+    .hero {
+      padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-generate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 0.95rem 2rem;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-generate:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-generate:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-generate svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-generate:hover svg {
+      transform: rotate(90deg);
+    }
+
+    .shortcut-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       Palette Grid & Cards
+       ========================================================================== */
+    .palette-section {
+      flex: 1;
+      padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(0.9rem, 1.8vw, 1.35rem);
+      align-items: stretch;
+    }
+
+    .colour-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-fast);
+      min-width: 0;
+    }
+
+    .colour-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .colour-card.is-locked {
+      border-color: rgba(26, 25, 23, 0.35);
+      box-shadow: 0 6px 20px rgba(26, 25, 23, 0.08);
+    }
+
+    /* Swatch */
+    .swatch {
+      position: relative;
+      height: clamp(190px, 28vh, 290px);
+      border-radius: var(--radius-md);
+      background-color: #cccccc;
+      transition: background-color var(--transition-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.85rem;
+      overflow: hidden;
+    }
+
+    .swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .lock-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.22);
+      color: var(--swatch-ink, #ffffff);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      transition: opacity var(--transition-fast), transform var(--transition-fast), color var(--transition-color);
+      pointer-events: none;
+    }
+
+    .colour-card.is-locked .lock-badge {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .btn-lock {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.22);
+      color: var(--swatch-ink, #ffffff);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-color);
+    }
+
+    .btn-lock:hover {
+      background-color: rgba(255, 255, 255, 0.36);
+      transform: scale(1.08);
+    }
+
+    .btn-lock:active {
+      transform: scale(0.94);
+    }
+
+    .colour-card.is-locked .btn-lock {
+      background-color: rgba(26, 25, 23, 0.78);
+      color: #ffffff;
+    }
+
+    .btn-lock svg {
+      width: 18px;
+      height: 18px;
+      transition: transform var(--transition-fast);
+    }
+
+    .colour-card.is-locked .btn-lock svg {
+      transform: scale(1.05);
+    }
+
+    /* Card Info & Copy Rows */
+    .card-info {
+      padding: 0.95rem 0.25rem 0.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .code-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid transparent;
+      text-align: left;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      min-width: 0;
+    }
+
+    .code-row:hover {
+      background-color: var(--bg-pill);
+      border-color: var(--border-light);
+    }
+
+    .code-row:active {
+      transform: scale(0.985);
+    }
+
+    .code-row.is-copied {
+      background-color: #e6f4ea;
+      border-color: #a8dab5;
+    }
+
+    .code-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 0.05rem;
+    }
+
+    .code-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .code-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .code-row--hex .code-value {
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+    }
+
+    .code-row--rgb .code-value {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .copy-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .code-row:hover .copy-icon {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .code-row.is-copied .copy-icon {
+      color: #137333;
+    }
+
+    .copy-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 1.5rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       Toast Notification
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      pointer-events: none;
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+    }
+
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .palette-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .swatch {
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .palette-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .colour-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .colour-card:last-child .swatch {
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .palette-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .colour-card:last-child {
+        grid-column: auto;
+      }
+
+      .swatch,
+      .colour-card:last-child .swatch {
+        height: 130px;
+      }
+
+      .colour-card:hover {
+        transform: none;
+      }
+
+      .header-status {
+        display: none;
+      }
+
+      .btn-generate {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo">
+          <span class="brand-dot" id="brandDot" aria-hidden="true"></span>
+          CHROMA.
+        </span>
+        <span class="brand-subtitle">Your Creative Colour Studio</span>
+      </div>
+      <div class="header-status" id="lockStatus" aria-live="polite">0 of 5 locked</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Colour Palette Generator</h1>
+        <p class="hero-subtitle">
+          Discover beautiful colour combinations. Create, lock, and save the colours you love.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-generate" id="generateBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            Generate Palette
+          </button>
+          <p class="shortcut-hint">
+            Press <span class="kbd">SPACE</span> to generate
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="palette-section" aria-label="Generated colour palette">
+      <div class="container">
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Crafted with creativity.</p>
+    </div>
+  </footer>
+
+  <div class="toast-region" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast">
+      <span class="toast-swatch" id="toastSwatch" hidden></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PALETTE_SIZE = 5;
+
+      // SVG icons kept inline for zero external dependencies
+      const ICONS = {
+        unlock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>`,
+        lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
+        copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      };
+
+      // Application state for each of the 5 colour slots
+      const state = {
+        colours: Array.from({ length: PALETTE_SIZE }, () => ({
+          hex: "#000000",
+          rgb: "rgb(0, 0, 0)",
+          locked: false
+        })),
+        toastTimer: null
+      };
+
+      // Cached DOM references
+      const paletteGrid = document.getElementById("paletteGrid");
+      const generateBtn = document.getElementById("generateBtn");
+      const lockStatus = document.getElementById("lockStatus");
+      const brandDot = document.getElementById("brandDot");
+      const toastEl = document.getElementById("toast");
+      const toastMessage = document.getElementById("toastMessage");
+      const toastSwatch = document.getElementById("toastSwatch");
+
+      // Store references to each card's elements so updates happen independently
+      const cardRefs = [];
+
+      /**
+       * Generate a random valid 6-character uppercase HEX colour code.
+       * @returns {string} e.g. "#3A7F9C"
+       */
+      function generateRandomHex() {
+        const value = Math.floor(Math.random() * 0x1000000);
+        return "#" + value.toString(16).padStart(6, "0").toUpperCase();
+      }
+
+      /**
+       * Convert a 6-character HEX code to an RGB object and formatted CSS string.
+       * @param {string} hex
+       * @returns {{ r: number, g: number, b: number, string: string }}
+       */
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return {
+          r,
+          g,
+          b,
+          string: `rgb(${r}, ${g}, ${b})`
+        };
+      }
+
+      /**
+       * Return a high-contrast ink colour (dark or light) for icons/badges over a swatch.
+       * @param {number} r
+       * @param {number} g
+       * @param {number} b
+       * @returns {string}
+       */
+      function getContrastInk(r, g, b) {
+        // Perceived luminance formula (YIQ)
+        const luminance = (r * 299 + g * 587 + b * 114) / 1000;
+        return luminance >= 165 ? "#1a1917" : "#ffffff";
+      }
+
+      /**
+       * Display a single non-overlapping toast notification.
+       * @param {string} message
+       * @param {string|null} swatchColor
+       */
+      function showToast(message, swatchColor = null) {
+        if (state.toastTimer) {
+          clearTimeout(state.toastTimer);
+          state.toastTimer = null;
+        }
+
+        toastMessage.textContent = message;
+
+        if (swatchColor) {
+          toastSwatch.style.backgroundColor = swatchColor;
+          toastSwatch.hidden = false;
+        } else {
+          toastSwatch.hidden = true;
+        }
+
+        toastEl.classList.add("is-visible");
+
+        state.toastTimer = setTimeout(() => {
+          toastEl.classList.remove("is-visible");
+          state.toastTimer = null;
+        }, 2200);
+      }
+
+      /**
+       * Copy text to clipboard using the modern Clipboard API with an execCommand fallback.
+       * @param {string} text
+       * @returns {Promise<boolean>}
+       */
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_err) {
+            // Fall through to legacy fallback
+          }
+        }
+
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = text;
+          textArea.setAttribute("readonly", "");
+          textArea.style.position = "fixed";
+          textArea.style.left = "-9999px";
+          textArea.style.top = "0";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          const success = document.execCommand("copy");
+          document.body.removeChild(textArea);
+          return success;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      /**
+       * Handle copying either the HEX or RGB value of a specific card.
+       * @param {number} index
+       * @param {"hex"|"rgb"} format
+       */
+      async function handleCopy(index, format) {
+        const colour = state.colours[index];
+        const value = format === "hex" ? colour.hex : colour.rgb;
+        const label = format.toUpperCase();
+        const button = format === "hex" ? cardRefs[index].hexBtn : cardRefs[index].rgbBtn;
+        const iconWrap = format === "hex" ? cardRefs[index].hexIcon : cardRefs[index].rgbIcon;
+
+        const copied = await copyToClipboard(value);
+
+        if (!copied) {
+          showToast(`Unable to copy ${label}. Please copy manually.`);
+          return;
+        }
+
+        showToast(`${label} copied successfully!`, colour.hex);
+
+        button.classList.add("is-copied");
+        iconWrap.innerHTML = ICONS.check;
+
+        if (button._resetTimer) {
+          clearTimeout(button._resetTimer);
+        }
+
+        button._resetTimer = setTimeout(() => {
+          button.classList.remove("is-copied");
+          iconWrap.innerHTML = ICONS.copy;
+          button._resetTimer = null;
+        }, 1200);
+      }
+
+      /**
+       * Update the lock status counter in the header.
+       */
+      function updateLockStatus() {
+        const lockedCount = state.colours.filter((c) => c.locked).length;
+        lockStatus.textContent = `${lockedCount} of ${PALETTE_SIZE} locked`;
+      }
+
+      /**
+       * Toggle the locked state for a single colour card.
+       * @param {number} index
+       */
+      function toggleLock(index) {
+        const colour = state.colours[index];
+        colour.locked = !colour.locked;
+        renderCard(index);
+        updateLockStatus();
+      }
+
+      /**
+       * Update the DOM for a single colour card without re-rendering the entire grid.
+       * @param {number} index
+       */
+      function renderCard(index) {
+        const colour = state.colours[index];
+        const refs = cardRefs[index];
+        const { r, g, b } = hexToRgb(colour.hex);
+        const ink = getContrastInk(r, g, b);
+
+        refs.card.classList.toggle("is-locked", colour.locked);
+        refs.swatch.style.backgroundColor = colour.hex;
+        refs.swatch.style.setProperty("--swatch-ink", ink);
+
+        refs.hexValue.textContent = colour.hex;
+        refs.rgbValue.textContent = colour.rgb;
+
+        refs.lockBtn.innerHTML = colour.locked ? ICONS.lock : ICONS.unlock;
+        refs.lockBtn.setAttribute(
+          "aria-label",
+          colour.locked ? `Unlock colour ${colour.hex}` : `Lock colour ${colour.hex}`
+        );
+        refs.lockBtn.setAttribute("aria-pressed", String(colour.locked));
+
+        refs.hexBtn.setAttribute("aria-label", `Copy HEX code ${colour.hex}`);
+        refs.rgbBtn.setAttribute("aria-label", `Copy RGB code ${colour.rgb}`);
+
+        if (index === 0) {
+          brandDot.style.backgroundColor = colour.hex;
+        }
+      }
+
+      /**
+       * Generate new random colours for all unlocked slots while preserving locked ones.
+       */
+      function generatePalette() {
+        const allLocked = state.colours.every((c) => c.locked);
+
+        if (allLocked) {
+          showToast("All 5 colours are locked. Unlock one to generate new colours.");
+          return;
+        }
+
+        state.colours.forEach((colour, index) => {
+          if (!colour.locked) {
+            const newHex = generateRandomHex();
+            const rgbObj = hexToRgb(newHex);
+            colour.hex = newHex;
+            colour.rgb = rgbObj.string;
+            renderCard(index);
+          }
+        });
+      }
+
+      /**
+       * Build the 5 colour cards once and wire up their individual event listeners.
+       */
+      function buildPaletteCards() {
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < PALETTE_SIZE; i++) {
+          const card = document.createElement("article");
+          card.className = "colour-card";
+
+          card.innerHTML = `
+            <div class="swatch">
+              <div class="swatch-top">
+                <span class="lock-badge">Locked</span>
+                <button type="button" class="btn-lock" title="Lock or unlock colour">
+                  ${ICONS.unlock}
+                </button>
+              </div>
+            </div>
+            <div class="card-info">
+              <button type="button" class="code-row code-row--hex" title="Copy HEX code">
+                <span class="code-meta">
+                  <span class="code-label">HEX</span>
+                  <span class="code-value">#000000</span>
+                </span>
+                <span class="copy-icon">${ICONS.copy}</span>
+              </button>
+              <button type="button" class="code-row code-row--rgb" title="Copy RGB code">
+                <span class="code-meta">
+                  <span class="code-label">RGB</span>
+                  <span class="code-value">rgb(0, 0, 0)</span>
+                </span>
+                <span class="copy-icon">${ICONS.copy}</span>
+              </button>
+            </div>
+          `;
+
+          const refs = {
+            card,
+            swatch: card.querySelector(".swatch"),
+            lockBtn: card.querySelector(".btn-lock"),
+            hexBtn: card.querySelector(".code-row--hex"),
+            hexValue: card.querySelector(".code-row--hex .code-value"),
+            hexIcon: card.querySelector(".code-row--hex .copy-icon"),
+            rgbBtn: card.querySelector(".code-row--rgb"),
+            rgbValue: card.querySelector(".code-row--rgb .code-value"),
+            rgbIcon: card.querySelector(".code-row--rgb .copy-icon")
+          };
+
+          refs.lockBtn.addEventListener("click", () => toggleLock(i));
+          refs.hexBtn.addEventListener("click", () => handleCopy(i, "hex"));
+          refs.rgbBtn.addEventListener("click", () => handleCopy(i, "rgb"));
+
+          cardRefs.push(refs);
+          fragment.appendChild(card);
+        }
+
+        paletteGrid.appendChild(fragment);
+      }
+
+      /**
+       * Handle global keyboard shortcuts (SPACE to regenerate palette).
+       * @param {KeyboardEvent} event
+       */
+      function handleKeydown(event) {
+        if (event.code !== "Space") return;
+
+        const target = event.target;
+        const tag = target && target.tagName ? target.tagName.toUpperCase() : "";
+
+        // Ignore SPACE when typing or interacting with form controls/buttons
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          tag === "BUTTON" ||
+          tag === "A" ||
+          (target && target.isContentEditable)
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        generatePalette();
+      }
+
+      /**
+       * Initialize the application.
+       */
+      function init() {
+        buildPaletteCards();
+        generateBtn.addEventListener("click", generatePalette);
+        document.addEventListener("keydown", handleKeydown);
+        generatePalette();
+        updateLockStatus();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
